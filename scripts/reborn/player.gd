@@ -18,7 +18,7 @@ var dash_cooldown := 0.0
 func _ready() -> void:
 	health = max_health
 	collision_layer = 1
-	collision_mask = 0
+	collision_mask = 2
 	var shape := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 13.0
