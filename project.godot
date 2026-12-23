@@ -6,7 +6,7 @@ config_version=5
 config/name="Pixel Orbit"
 config/description="Space survival with campaign, infinite waves, buildings and combat"
 config/version="1.0.0"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/reborn.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://icon.svg"
 
@@ -25,6 +25,19 @@ window/stretch/aspect="expand"
 window/handheld/orientation=1
 
 [input]
+
+move_up={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":87), Object(InputEventKey,"physical_keycode":4194320)]
+}
+move_down={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":83), Object(InputEventKey,"physical_keycode":4194322)]
+}
+dash={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":4194325)]
+}
 
 move_left={
 "deadzone": 0.5,
