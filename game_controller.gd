@@ -32,9 +32,9 @@ var paused: bool = false
 var running: bool = false
 var boss_spawned: bool = false
 
-const PlayerScene := preload("res://scenes/player.tscn")
-const EnemyScene := preload("res://scenes/enemy.tscn")
-const BossScene := preload("res://scenes/boss.tscn")
+const PlayerScene := preload("res://player.tscn")
+const EnemyScene := preload("res://enemy.tscn")
+const BossScene := preload("res://boss.tscn")
 
 func _ready() -> void:
 	result_panel.visible = false
@@ -155,4 +155,4 @@ func _end_run(won: bool) -> void:
 
 func _back_to_menu() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	get_tree().change_scene_to_file("res://menu.tscn")
