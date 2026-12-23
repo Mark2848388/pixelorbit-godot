@@ -188,21 +188,32 @@ class OrbitGame extends FlameGame {
       final distance = math.max(d.distance, 0.001).toDouble();
       shots.add(_Shot(player, d / distance * 440));
     }
-    for (final shot in shots) {
+    // Move enemies first, then resolve projectiles by index. This avoids
+    // modifying the shots list while it is being iterated.
+    for (var i = 0; i < enemies.length; i++) {
+      final d = player - enemies[i];
+      if (d.distance > 1) {
+        enemies[i] += d / d.distance * 35 * dt;
+      }
+    }
+
+    for (var shotIndex = shots.length - 1; shotIndex >= 0; shotIndex--) {
+      final shot = shots[shotIndex];
       shot.position += shot.velocity * dt;
-      for (final enemy in enemies.toList()) {
-        if ((enemy - shot.position).distance < 17) {
-          enemies.remove(enemy);
-          shots.remove(shot);
+      var hit = false;
+
+      for (var enemyIndex = enemies.length - 1; enemyIndex >= 0; enemyIndex--) {
+        if ((enemies[enemyIndex] - shot.position).distance < 17) {
+          enemies.removeAt(enemyIndex);
           credits.value += 5;
+          hit = true;
           break;
         }
       }
-    }
-    shots.removeWhere((s) => (s.position - player).distance > 900);
-    for (var i = 0; i < enemies.length; i++) {
-      final d = player - enemies[i];
-      if (d.distance > 1) enemies[i] += d / d.distance * 35 * dt;
+
+      if (hit || (shot.position - player).distance > 900) {
+        shots.removeAt(shotIndex);
+      }
     }
   }
 
