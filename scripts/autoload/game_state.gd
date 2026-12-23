@@ -107,7 +107,7 @@ func add_coins(amount: int) -> void:
 	resources_changed.emit()
 
 func add_xp(amount: int) -> void:
-	var mult := 1.0 + skills.get("xp", 0) * 0.15
+	var mult: float = 1.0 + float(skills.get("xp", 0)) * 0.15
 	xp += int(amount * mult)
 	while xp >= xp_to_next:
 		xp -= xp_to_next
