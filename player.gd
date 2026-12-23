@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		_freeze()
 
 func _fire() -> void:
-	var bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")
+	var bullet_scene: PackedScene = preload("res://bullet.tscn")
 	var b: Node2D = bullet_scene.instantiate()
 	b.global_position = global_position + Vector2(0, -18)
 	b.direction = Vector2.UP
