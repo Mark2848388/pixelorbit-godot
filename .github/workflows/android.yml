@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,36 +15,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Godot 4.3
+      - name: Setup Godot 4.3 with export templates
         uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.3.0
           use-dotnet: false
           include-templates: true
 
-      - name: Cache Godot
-        uses: actions/cache@v4
-        with:
-          path: ~/.local/share/godot
-          key: godot-4.3-${{ runner.os }}
-
-      - name: Import project (generate .godot)
+      - name: Validate and import Godot project
+        shell: bash
         run: |
-          mkdir -p build
-          godot --headless --path . --import --quit-after 5 || true
-          sleep 2
-          godot --headless --path . --editor --quit-after 3 || true
+          set -euo pipefail
+          godot --version
+          godot --headless --path . --editor --quit
 
       - name: Export Android APK (debug)
+        shell: bash
         run: |
-          set -e
+          set -euo pipefail
+          mkdir -p build
           godot --headless --path . --export-debug "Android" build/PixelOrbit-debug.apk
-          ls -la build/
+          test -s build/PixelOrbit-debug.apk
+          file build/PixelOrbit-debug.apk
+          ls -lh build/PixelOrbit-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PixelOrbit-APK
-          path: build/*.apk
+          name: PixelOrbit-REBORN-Android
+          path: build/PixelOrbit-debug.apk
           if-no-files-found: error
           retention-days: 14
