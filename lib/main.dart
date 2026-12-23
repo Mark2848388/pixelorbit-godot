@@ -159,7 +159,7 @@ class OrbitGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
-    player = size / 2;
+    player = Offset(size.x / 2, size.y / 2);
     for (var i = 0; i < 7; i++) {
       enemies.add(Offset(random.nextDouble() * size.x, random.nextDouble() * size.y));
     }
@@ -170,7 +170,7 @@ class OrbitGame extends FlameGame {
     super.update(dt);
     elapsed += dt;
     player += moveInput * (190 * dt);
-    player = Offset(player.dx.clamp(20, size.x - 20), player.dy.clamp(20, size.y - 20));
+    player = Offset(player.dx.clamp(20.0, size.x - 20.0).toDouble(), player.dy.clamp(20.0, size.y - 20.0).toDouble());
     spawnClock += dt;
     if (spawnClock > 2.8 && enemies.length < 14) {
       spawnClock = 0;
@@ -185,7 +185,8 @@ class OrbitGame extends FlameGame {
         if ((e - player).distance < (target - player).distance) target = e;
       }
       final d = target - player;
-      shots.add(_Shot(player, d / math.max(d.distance, 0.001) * 440));
+      final distance = math.max(d.distance, 0.001).toDouble();
+      shots.add(_Shot(player, d / distance * 440));
     }
     for (final shot in shots) {
       shot.position += shot.velocity * dt;
