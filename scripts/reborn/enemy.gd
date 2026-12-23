@@ -10,6 +10,14 @@ var target: Node2D
 var hit_flash := 0.0
 
 func _ready() -> void:
+	add_to_group("enemies")
+	collision_layer = 2
+	collision_mask = 0
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 11.0
+	shape.shape = circle
+	add_child(shape)
 	health = max_health
 	queue_redraw()
 
